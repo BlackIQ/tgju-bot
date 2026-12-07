@@ -1,7 +1,7 @@
 # Libs
+import requests  # Requests
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update  # Telegram
 from telegram.ext import ContextTypes  # Telegram
-import requests  # Requests
 
 # Application
 from core.settings import settings  # Core: Settings
@@ -22,12 +22,15 @@ async def currency(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     keyboard = [
         [
-            InlineKeyboardButton(text="🏡 بازگشت به خانه", callback_data="home"),
-        ]
+            InlineKeyboardButton(
+                text="🏡 بازگشت به خانه",
+                callback_data="home",
+            ),
+        ],
     ]
 
     response = requests.get(
-        f"{settings.base_url}/price/currency",
+        f"{settings.base_url}/api/price/currency",
         headers={
             "X-Client-ID": "TGJU_BOT",
         },
@@ -38,7 +41,10 @@ async def currency(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         reply_markup = InlineKeyboardMarkup(keyboard)
 
-        return await query.edit_message_text(text=message, reply_markup=reply_markup)
+        return await query.edit_message_text(
+            text=message,
+            reply_markup=reply_markup,
+        )
 
     currencies = response.json()
 
@@ -46,11 +52,14 @@ async def currency(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     for currency in currencies:
         messages.append(
-            f"{attach_flag(currency["key"])} {currency["title"]}: {currency["price"]}"
+            f"{attach_flag(currency["key"])} {currency["title"]}: {currency["price"]}",
         )
 
     message = "\n".join(messages)
 
     reply_markup = InlineKeyboardMarkup(keyboard)
 
-    return await query.edit_message_text(text=message, reply_markup=reply_markup)
+    return await query.edit_message_text(
+        text=message,
+        reply_markup=reply_markup,
+    )

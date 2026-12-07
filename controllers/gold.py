@@ -1,7 +1,7 @@
 # Libs
+import requests  # Requests
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update  # Telegram
 from telegram.ext import ContextTypes  # Telegram
-import requests  # Requests
 
 # Application
 from core.settings import settings  # Core: Settings
@@ -10,16 +10,20 @@ from core.settings import settings  # Core: Settings
 # Gold
 async def gold(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
+
     await query.answer()
 
     keyboard = [
         [
-            InlineKeyboardButton(text="🏡 بازگشت به خانه", callback_data="home"),
-        ]
+            InlineKeyboardButton(
+                text="🏡 بازگشت به خانه",
+                callback_data="home",
+            ),
+        ],
     ]
 
     response = requests.get(
-        f"{settings.base_url}/price/gold",
+        f"{settings.base_url}/api/price/gold",
         headers={
             "X-Client-ID": "TGJU_BOT",
         },
@@ -30,7 +34,10 @@ async def gold(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         reply_markup = InlineKeyboardMarkup(keyboard)
 
-        return await query.edit_message_text(text=message, reply_markup=reply_markup)
+        return await query.edit_message_text(
+            text=message,
+            reply_markup=reply_markup,
+        )
 
     golds = response.json()
 
@@ -49,4 +56,7 @@ async def gold(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     reply_markup = InlineKeyboardMarkup(keyboard)
 
-    return await query.edit_message_text(text=message, reply_markup=reply_markup)
+    return await query.edit_message_text(
+        text=message,
+        reply_markup=reply_markup,
+    )

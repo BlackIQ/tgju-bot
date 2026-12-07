@@ -5,23 +5,30 @@ from telegram.ext import ContextTypes  # Telegram
 
 # Home
 async def home(update: Update, context: ContextTypes.DEFAULT_TYPE, start: bool):
-    message = "\n".join(
-        [
-            "🚀 به ربات قیمت لحظه ای خوش اومدی!",
-            "",
-            "با این ربات میتونی هر لحظه ای که بخوای قیمت طلا و دلار رو دریافت کنی!",
-            "",
-            "برای شروع، یکی از گزینه‌های زیر رو انتخاب کن 👇",
-        ]
-    )
+    message = "\n".join([
+        "🚀 به ربات قیمت لحظه ای خوش اومدی!",
+        "",
+        "با این ربات میتونی هر لحظه ای که بخوای قیمت طلا و دلار رو دریافت کنی!",
+        "",
+        "برای شروع، یکی از گزینه‌های زیر رو انتخاب کن 👇",
+    ])
 
     keyboard = [
         [
-            InlineKeyboardButton(text="🥇 قیمت طلا", callback_data="gold"),
-            InlineKeyboardButton(text="💸 قیمت ارز", callback_data="currency"),
+            InlineKeyboardButton(
+                text="🥇 قیمت طلا",
+                callback_data="gold",
+            ),
+            InlineKeyboardButton(
+                text="💸 قیمت ارز",
+                callback_data="currency",
+            ),
         ],
         [
-            InlineKeyboardButton(text="درباره ما", callback_data="about"),
+            InlineKeyboardButton(
+                text="درباره ما",
+                callback_data="about",
+            ),
         ],
     ]
 
