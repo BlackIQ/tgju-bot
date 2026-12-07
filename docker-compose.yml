@@ -2,7 +2,7 @@ services:
   bot:
     build: .
     container_name: tgju-bot
-    restart: always
+    restart: unless-stopped
     networks:
       - tgju-network
     environment:
