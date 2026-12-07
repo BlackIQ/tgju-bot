@@ -13,6 +13,8 @@ from controllers import (
     start,
     about,
     help,
+    currency,
+    gold,
 )  # Controllers
 from core.settings import settings  # Core: Settings
 
@@ -30,6 +32,9 @@ async def main() -> None:
     dp.message.register(start.command_start_handler, CommandStart())
     dp.message.register(about.about_handler, Command("about"))
     dp.message.register(help.help_handler, Command("help"))
+
+    dp.message.register(currency.currency_handler, Command("currency"))
+    dp.message.register(gold.gold_handler, Command("gold"))
 
     await dp.start_polling(bot)
 
