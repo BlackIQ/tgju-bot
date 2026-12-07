@@ -38,3 +38,5 @@ USER appuser
 # Some env stuff
 ENV UV_NO_SYNC=1
 ENV UV_OFFLINE=1
+
+ENTRYPOINT [ "/bin/sh", "/app/entrypoint.sh" ]
