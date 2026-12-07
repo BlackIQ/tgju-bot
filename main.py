@@ -1,57 +1,40 @@
 # Libs
-from telegram import Update  # Telegram
-from telegram.ext import (
-    Application,
-    CommandHandler,
-    CallbackQueryHandler,
-    ContextTypes,
-)  # Telegram
+import asyncio  # AsyncIO
+import logging  # Logging
+import sys  # System
+
+from aiogram import Bot, Dispatcher  # AioGram
+from aiogram.client.default import DefaultBotProperties  # AioGram Client
+from aiogram.enums import ParseMode  # AioGram Enums
+from aiogram.filters import CommandStart, Command  # AioGram Filters
 
 # Application
+from controllers import (
+    start,
+    about,
+    help,
+)  # Controllers
 from core.settings import settings  # Core: Settings
-from controllers.home import home  # Controller: Home
-from controllers.about import about  # Controller: About
-from controllers.currency import currency  # Controller: Currency
-from controllers.gold import gold  # Controller: Gold
-from controllers.error import error  # Controller: Error
 
 
-# Start Command
-async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    await home(update, context, True)
+async def main() -> None:
+    bot = Bot(
+        token=settings.bot_token,
+        default=DefaultBotProperties(
+            parse_mode=ParseMode.MARKDOWN,
+        ),
+    )
 
+    dp = Dispatcher()
 
-# Query Router
-async def query_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    query = update.callback_query
+    dp.message.register(start.command_start_handler, CommandStart())
+    dp.message.register(about.about_handler, Command("about"))
+    dp.message.register(help.help_handler, Command("help"))
 
-    await query.answer()
-
-    match query.data:
-        case "home":
-            await home(update, context, False)
-        case "about":
-            await about(update, context)
-        case "currency":
-            await currency(update, context)
-        case "gold":
-            await gold(update, context)
-        case _:
-            await error(update, context)
-
-
-# App
-def app() -> None:
-    # Build BOT
-    bot = Application.builder().token(settings.bot_token).build()
-
-    # Handler
-    bot.add_handler(CommandHandler("start", start_command))
-    bot.add_handler(CallbackQueryHandler(query_handler))
-
-    # Run BOT
-    bot.run_polling(allowed_updates=Update.ALL_TYPES)
+    await dp.start_polling(bot)
 
 
 if __name__ == "__main__":
-    app()
+    logging.basicConfig(level=logging.INFO, stream=sys.stdout)
+
+    asyncio.run(main())
