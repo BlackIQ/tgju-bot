@@ -25,8 +25,6 @@ async def gold_handler(message: Message) -> None:
 
     golds = response.json()
 
-    print(golds)
-
     messages: list[str] = []
 
     for index, gold_category in enumerate(golds):

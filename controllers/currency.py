@@ -32,8 +32,6 @@ async def currency_handler(message: Message) -> None:
 
     currencies = response.json()
 
-    print(currencies)
-
     messages: list[str] = []
 
     for currency in currencies:
