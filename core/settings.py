@@ -4,8 +4,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict  # Pydantic Setti
 
 # Settings
 class Settings(BaseSettings):
-    base_url: str = ""
-    bot_token: str = ""
+    base_url: str
+    bot_token: str
 
     model_config = SettingsConfigDict(env_file=".env")
 
