@@ -1,45 +1,31 @@
 # Libs
-import requests  # Requests
-from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update  # Telegram
-from telegram.ext import ContextTypes  # Telegram
+import httpx  # HTTPX
+from aiogram.types import (
+    Message,
+)  # AioGram Types
 
 # Application
 from core.settings import settings  # Core: Settings
 
 
 # Gold
-async def gold(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    query = update.callback_query
+async def gold_handler(message: Message) -> None:
+    async with httpx.AsyncClient(timeout=10.0) as client:
+        try:
+            response = await client.get(
+                f"{settings.base_url}/api/price/gold",
+                headers={
+                    "X-Client-ID": "TGJU_BOT",
+                },
+            )
+            response.raise_for_status()
 
-    await query.answer()
-
-    keyboard = [
-        [
-            InlineKeyboardButton(
-                text="🏡 بازگشت به خانه",
-                callback_data="home",
-            ),
-        ],
-    ]
-
-    response = requests.get(
-        f"{settings.base_url}/api/price/gold",
-        headers={
-            "X-Client-ID": "TGJU_BOT",
-        },
-    )
-
-    if not response.ok:
-        message = "متاسفانه عملات انجام نشد و نتونستم قیمت‌ها رو برات بیارم..."
-
-        reply_markup = InlineKeyboardMarkup(keyboard)
-
-        return await query.edit_message_text(
-            text=message,
-            reply_markup=reply_markup,
-        )
+        except httpx.HTTPError:
+            return await message.answer("متأسفانه نتونستم قیمت طلا رو دریافت کنم...")
 
     golds = response.json()
+
+    print(golds)
 
     messages: list[str] = []
 
@@ -47,16 +33,13 @@ async def gold(update: Update, context: ContextTypes.DEFAULT_TYPE):
         messages.append(gold_category["title"])
 
         for gold in gold_category["prices"]:
-            messages.append(f"{gold["title"]}: {gold["price"]}")
+            messages.append(
+                f"{gold['title']}: {gold['price']}",
+            )
 
-        if index != len(golds):
+        if index < len(golds) - 1:
             messages.append("")
 
-    message = "\n".join(messages)
+    res_message = "\n".join(messages)
 
-    reply_markup = InlineKeyboardMarkup(keyboard)
-
-    return await query.edit_message_text(
-        text=message,
-        reply_markup=reply_markup,
-    )
+    await message.answer(res_message)

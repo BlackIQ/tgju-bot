@@ -1,7 +1,8 @@
 # Libs
-import requests  # Requests
-from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update  # Telegram
-from telegram.ext import ContextTypes  # Telegram
+import httpx  # HTTPX
+from aiogram.types import (
+    Message,
+)  # AioGram Types
 
 # Application
 from core.settings import settings  # Core: Settings
@@ -9,57 +10,38 @@ from data.flags import flags  # Data: Flags
 
 
 def attach_flag(value: str) -> str:
-    code = value.split("_")[1].upper()
-    flag = flags.get(code)
+    code = value.removeprefix("price_").upper()
 
-    return flag or "🏳️"
+    return flags.get(code, "🏳️")
 
 
 # Currency
-async def currency(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    query = update.callback_query
-    await query.answer()
+async def currency_handler(message: Message) -> None:
+    async with httpx.AsyncClient(timeout=10.0) as client:
+        try:
+            response = await client.get(
+                f"{settings.base_url}/api/price/currency",
+                headers={
+                    "X-Client-ID": "TGJU_BOT",
+                },
+            )
+            response.raise_for_status()
 
-    keyboard = [
-        [
-            InlineKeyboardButton(
-                text="🏡 بازگشت به خانه",
-                callback_data="home",
-            ),
-        ],
-    ]
-
-    response = requests.get(
-        f"{settings.base_url}/api/price/currency",
-        headers={
-            "X-Client-ID": "TGJU_BOT",
-        },
-    )
-
-    if not response.ok:
-        message = "متاسفانه عملات انجام نشد و نتونستم قیمت‌ها رو برات بیارم..."
-
-        reply_markup = InlineKeyboardMarkup(keyboard)
-
-        return await query.edit_message_text(
-            text=message,
-            reply_markup=reply_markup,
-        )
+        except httpx.HTTPError:
+            return await message.answer("متأسفانه نتونستم قیمت ارزها رو دریافت کنم...")
 
     currencies = response.json()
+
+    print(currencies)
 
     messages: list[str] = []
 
     for currency in currencies:
         messages.append(
-            f"{attach_flag(currency["key"])} {currency["title"]}: {currency["price"]}",
+            f"{attach_flag(currency['key'])} "
+            f"{currency['title']}: {currency['price']}",
         )
 
-    message = "\n".join(messages)
+    res_message = "\n".join(messages)
 
-    reply_markup = InlineKeyboardMarkup(keyboard)
-
-    return await query.edit_message_text(
-        text=message,
-        reply_markup=reply_markup,
-    )
+    await message.answer(res_message)
