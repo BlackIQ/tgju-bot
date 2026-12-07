@@ -1,41 +1,18 @@
 # Libs
-from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update  # Telegram
-from telegram.ext import ContextTypes  # Telegram
+from aiogram import md  # AioGram
+from aiogram.types import Message  # AioGram Types
 
 
-# About
-async def about(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    query = update.callback_query
-    
-    await query.answer()
-
-    message = "\n".join([
-        "این بات یک پروژه اوپن سورس میباشد که توسط امیرحسین محمدی نوشته شده است.",
+async def about_handler(message: Message) -> None:
+    res_message = "\n".join([
+        "این بات یک پروژه اوپن سورس میباشد که راحت بتونید قیمت های لحظه رو مشاهده "
+        "کنید!",
         "",
-        "https://github.com/BlackIQ/tgju-bot",
+        "منبع اطلاعاتی این بات، سرویس اسکرپر TGJU میباشد که توسط سازنده همین بات "
+        "ساخته شده است.",
+        f"Source: {md.link('TGJU Scrapper', 'https://tgju.amirhossein.info/redoc')}",
         "",
-        "",
-        "همچنین این بات از یک API استفاده میکند که توسط شخص سازنده این بات ساخته شده "
-        "است.",
-        "",
-        "https://github.com/BlackIQ/tgju-bot",
-        "",
-        "",
-        "ارتباط با توسعه دهنده: hi@amirhossin.info",
-        "",
-        "",
-        "Made with ❤️ bu amirhossein.ino",
+        f"Made with ❤️ by {md.link('Amirhossein', 'https://amirhossein.info')}",
     ])
 
-    keyboard = [
-        [
-            InlineKeyboardButton(
-                text="🏡 بازگشت به خانه",
-                callback_data="home",
-            ),
-        ],
-    ]
-
-    reply_markup = InlineKeyboardMarkup(keyboard)
-
-    return await query.edit_message_text(text=message, reply_markup=reply_markup)
+    await message.answer(res_message)
