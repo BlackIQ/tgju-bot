@@ -471,6 +471,18 @@ wheels = [
 ]
 
 [[package]]
+name = "persiantools"
+version = "6.3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "tzdata", marker = "sys_platform == 'win32'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/00/fd/60bd6d34373f4b16ba7460cf0ee4330d83f5866c633cc6833852ce474a94/persiantools-6.3.0.tar.gz", hash = "sha256:cb6099e436769c545ad5648a280395648358aa4196a1eb09ffeed1613bdcbcc0", size = 56335, upload-time = "2026-12-04T11:17:59.332Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/06/dd/88cd103d3c89406f621b09b4ea14631c4d118eab4b32f4747faecf043e43/persiantools-6.3.0-py3-none-any.whl", hash = "sha256:558c87f7001dff55d291f14c586ef12b64b2b35d10906ea9a891738817ec248d", size = 28775, upload-time = "2026-12-04T11:17:58.317Z" },
+]
+
+[[package]]
 name = "propcache"
 version = "0.5.4"
 source = { registry = "https://pypi.org/simple" }
@@ -701,6 +713,7 @@ dependencies = [
     { name = "aiogram" },
     { name = "apscheduler" },
     { name = "httpx" },
+    { name = "persiantools" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "python-dotenv" },
@@ -711,6 +724,7 @@ requires-dist = [
     { name = "aiogram", specifier = ">=3.34.0" },
     { name = "apscheduler", specifier = "==3.11.3" },
     { name = "httpx", specifier = "==0.29.0" },
+    { name = "persiantools", specifier = ">=6.3.0" },
     { name = "pydantic", specifier = "==2.14.4" },
     { name = "pydantic-settings", specifier = "==2.16.4" },
     { name = "python-dotenv", specifier = "==1.2.4" },
