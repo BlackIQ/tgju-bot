@@ -17,6 +17,7 @@ from controllers import (
     gold,
 )  # Controllers
 from core.settings import settings  # Core: Settings
+from schedule.scheduler import setup_scheduler  # Schedule: Scheduler
 
 
 async def main() -> None:
@@ -35,6 +36,8 @@ async def main() -> None:
 
     dp.message.register(currency.currency_handler, Command("currency"))
     dp.message.register(gold.gold_handler, Command("gold"))
+
+    setup_scheduler(bot)
 
     await dp.start_polling(bot)
 
