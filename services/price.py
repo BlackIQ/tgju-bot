@@ -40,7 +40,7 @@ def format_footer() -> str:
     footer_messages = [
         "",
         "",
-        md.italic(f"آپدیت: {timestamp} 🕒"),
+        f"آپدیت: {timestamp} 🕒",
     ]
 
     return "\n".join(footer_messages)

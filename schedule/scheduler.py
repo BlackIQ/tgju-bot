@@ -52,7 +52,7 @@ def setup_scheduler(bot: Bot) -> None:
     scheduler.add_job(
         publish_post,
         trigger="cron",
-        minute="*/1",
+        minute="*/15",
         second=0,
         kwargs={"bot": bot},
         id="publish_post",
