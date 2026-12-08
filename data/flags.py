@@ -142,3 +142,9 @@ flags = {
     "BHD": "🇧🇭",
     "TMT": "🇹🇲",
 }
+
+
+def attach_flag(value: str) -> str:
+    code = value.removeprefix("price_").upper()
+
+    return flags.get(code, "🏳️")
